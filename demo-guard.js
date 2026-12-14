@@ -71,6 +71,21 @@
     document.querySelectorAll('button,a').forEach(function (b) {
       if (/Audit|دراسة جدوى|دراسات الجدوى|التحليل المالي|المركز المالي وقائمة الدخل|الميزانية وقائمة الدخل|feasibility|financial analysis/i.test(b.textContent || '')) b.remove();
     });
+    /* API linking must always be visible in this limited copy (Ahmed:
+       it was not seen). If menu rendering/cache dropped it, re-add it
+       right after Home and wire it to the conn view. */
+    var tabs = document.getElementById('tabs');
+    if (tabs && pages.indexOf('conn') >= 0 && !tabs.querySelector('[data-t="conn"]')) {
+      var cb = document.createElement('button');
+      cb.dataset.t = 'conn';
+      cb.textContent = '☁ ربط الشركة بـAPI';
+      cb.onclick = function () { if (S) S.tab = 'conn'; if (window.__render) window.__render(); window.scrollTo(0, 0); };
+      var homeBtn = tabs.querySelector('[data-t="home"]');
+      if (homeBtn && homeBtn.nextSibling) tabs.insertBefore(cb, homeBtn.nextSibling);
+      else tabs.appendChild(cb);
+    }
+    var apiBtn = document.getElementById('hm-api');
+    if (apiBtn) { apiBtn.style.display = ''; apiBtn.style.visibility = 'visible'; }
     var bar = document.getElementById('databar'); if (bar) bar.remove();
     document.querySelectorAll('a[href*="github.com"],a[href*="github.io/recon-hub"]').forEach(function (a) { a.remove(); });
   }
