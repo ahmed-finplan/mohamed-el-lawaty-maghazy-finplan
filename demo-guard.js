@@ -11,9 +11,14 @@
      feasibility studies (feas/fs) removed from demo entirely — not in
      SHAREABLE, so old links carrying them are stripped by parsePages and
      the Settings checkboxes no longer offer them. */
-  var SHAREABLE = ['home','acct:tb','acs','pinc','pins','pincc','projd','coll','pindb','pinct','sales','recon','guide','act','conn'];
-  var DEFAULT_PAGES = ['home','conn','acct:tb','pincc','projd','pindb','guide'];
-  var LABELS = {home:'🏠 الرئيسية','acct:tb':'⚖️ ميزان المراجعة',acs:'🏦 كشف الحساب',pinc:'⭐ كشف حساب العميل',pins:'⭐ كشف حساب المورد',pincc:'⭐ مراكز التكلفة',projd:'📈 ربحية المشروع / العميل',coll:'💰 التحصيل والمستخلصات',pindb:'📊 لوحة التحكم',pinct:'📑 العقود',sales:'📈 تحليل المبيعات',recon:'🏦 مطابقة الحسابات',guide:'📖 دليل المستخدم',act:'🧊 ميزانية مصغرة لنشاط',conn:'☁ ربط الشركة بـAPI'};
+  var SHAREABLE = ['home','acct:tb','acs','pinc','pins','jst','pincc','projd','coll','pindb','pinct','sales','recon','guide','act','conn'];
+  /* trial3 (Ahmed): some reports added — ageing (jst: customer/supplier
+     statements + merged ageing), customer statement, supplier statement,
+     account statement, billing/collections, contracts, sales analysis.
+     Still excluded: Audit notes, financial analysis, feasibility,
+     monthly balance sheet/income (acct:cls etc. not in SHAREABLE). */
+  var DEFAULT_PAGES = ['home','conn','acct:tb','jst','pinc','pins','acs','coll','pincc','projd','pinct','sales','pindb','guide'];
+  var LABELS = {home:'🏠 الرئيسية','acct:tb':'⚖️ ميزان المراجعة',acs:'🏦 كشف الحساب',pinc:'⭐ كشف حساب العميل',pins:'⭐ كشف حساب المورد',jst:'🧾 أعمار العملاء والموردين',pincc:'⭐ مراكز التكلفة',projd:'📈 ربحية المشروع / العميل',coll:'💰 التحصيل والمستخلصات',pindb:'📊 لوحة التحكم',pinct:'📑 العقود',sales:'📈 تحليل المبيعات',recon:'🏦 مطابقة الحسابات',guide:'📖 دليل المستخدم',act:'🧊 ميزانية مصغرة لنشاط',conn:'☁ ربط الشركة بـAPI'};
   function parsePages(param) {
     var list = String(param || '').split(',').map(function (s) { return s.trim(); })
       .filter(function (s) { return SHAREABLE.indexOf(s) >= 0; });
@@ -62,9 +67,13 @@
       var k = b.dataset.top || b.dataset.pin || b.dataset.mt || b.dataset.go;
       if (pages.indexOf(k) < 0) b.remove();
     });
-    /* home report cards carry only an index (data-hb): keep projd(10)/tb(15) cards only when allowed */
+    /* home report cards carry only an index (data-hb): keep allowed ones
+       (acs=5, projd=10, jst ageing=11, acct:tb=15) */
     document.querySelectorAll('[data-hb]').forEach(function (b) {
-      var keep = (b.dataset.hb === '10' && pages.indexOf('projd') >= 0) || (b.dataset.hb === '15' && pages.indexOf('acct:tb') >= 0);
+      var keep = (b.dataset.hb === '5' && pages.indexOf('acs') >= 0)
+        || (b.dataset.hb === '10' && pages.indexOf('projd') >= 0)
+        || (b.dataset.hb === '11' && pages.indexOf('jst') >= 0)
+        || (b.dataset.hb === '15' && pages.indexOf('acct:tb') >= 0);
       if (!keep) b.remove();
     });
     /* belt-and-braces: any clickable naming a removed report goes */

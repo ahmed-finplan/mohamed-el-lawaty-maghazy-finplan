@@ -65,6 +65,7 @@
     ['acs', '🏦 كشف الحساب (بنك، نقدية، عهد...)', '🏦 Account statement'],
     ['pinc', '⭐ كشف حساب العميل', '⭐ Customer statement'],
     ['pins', '⭐ كشف حساب المورد', '⭐ Supplier statement'],
+    ['jst', '🧾 أعمار العملاء والموردين', '🧾 Customer & supplier ageing'],
     ['pincc', '⭐ مراكز التكلفة', '⭐ Cost centers'],
     ['projd', '📈 ربحية المشروع / العميل', '📈 Project / customer profitability'],
     ['coll', '💰 التحصيل والمستخلصات (مدفوع / جزئي / غير مدفوع)', '💰 Billing & collections (paid / partly / unpaid)'],

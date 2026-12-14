@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var CRED_KEY = 'rh_auth_v1', SESS_KEY = 'rh_auth_session_v1', ITER = 150000;
-  var CACHE = '20261214trial2';
+  var CACHE = '20261214trial3';
   /* Only XLSX is needed to restore data; pdf/pptx load lazily on first use
      (or idle preload) instead of blocking every refresh. */
   var CDN = [
@@ -77,7 +77,7 @@
      IndexedDB is blocked, so real data/settings/keys are unreachable. */
   var DEMO_CRED = { user: 'AhmedElmoghazy', salt: '75iOdnMLtl5p77mpElUqkQ==', hash: 'vlZJ8FhI6foV33hcWu/Z8+WvXmWsxby26FL2hY616XM=', iter: ITER };
   var DEMO_Q = null;
-  DEMO_Q = { pages: 'home,conn,acct:tb,pincc,projd,pindb,guide' }; /* trial copy: limited always, no URL switch to full */
+  DEMO_Q = { pages: 'home,conn,acct:tb,jst,pinc,pins,acs,coll,pincc,projd,pinct,sales,pindb,guide' }; /* trial copy: limited always, no URL switch to full */
   function demoUnlocked() { return !!(DEMO_Q && ssGet(SESS_KEY) === 'demo'); }
   function isolateDemoStorage() {
     function mem() { var m = {}; return { getItem: function (k) { return k in m ? m[k] : null; },
